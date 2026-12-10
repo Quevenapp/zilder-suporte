@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Zilder Suporte: manifesto do pacote MSIX para a Microsoft Store.
-  Identity Name e Publisher são provisórios: a Store mostra os valores reais no Partner Center
-  (Gerenciamento de produto > Identidade do produto) e eles precisam ser copiados para cá
-  antes de enviar o pacote. A versão em Identity é preenchida por zilder/msix/gera-msix.ps1.
+  Identity e PublisherDisplayName vêm do Partner Center (produto 9NH52X8PFNNV,
+  Gerenciamento de produto > Identidade do produto), copiados em 10/12/2026. A versão em Identity é preenchida por zilder/msix/gera-msix.ps1.
 -->
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
@@ -12,16 +11,16 @@
   IgnorableNamespaces="uap rescap">
 
   <Identity
-    Name="Quevenapp.ZilderSuporte"
-    Publisher="CN=Quevenapp"
+    Name="Quven.ZilderSuporte"
+    Publisher="CN=4EAB9D59-8495-46DE-A09A-46666F12757F"
     Version="__VERSAO__"
     ProcessorArchitecture="x64" />
 
   <Properties>
     <DisplayName>Zilder Suporte</DisplayName>
-    <PublisherDisplayName>Quevenapp</PublisherDisplayName>
+    <PublisherDisplayName>Quéven</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
-    <Description>Suporte remoto do Zilder</Description>
+    <Description>Receba suporte remoto da equipe do Zilder</Description>
   </Properties>
 
   <Dependencies>
@@ -36,7 +35,7 @@
     <Application Id="ZilderSuporte" Executable="rustdesk.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="Zilder Suporte"
-        Description="Suporte remoto do Zilder"
+        Description="Receba suporte remoto da equipe do Zilder"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">

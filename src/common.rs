@@ -2522,6 +2522,9 @@ fn load_zilder_suporte_settings() {
     for (k, v) in [
         ("conn-type", "incoming"),
         ("disable-account", "Y"),
+        // Zilder Suporte: sem "instalar" (serviço). Uso portátil e pela Store; o nome com espaço
+        // também quebraria os comandos sc/taskkill sem aspas.
+        ("disable-installation", "Y"),
     ] {
         config::HARD_SETTINGS
             .write()
