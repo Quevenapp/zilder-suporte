@@ -14,6 +14,9 @@
 	<string>6.0</string>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
+	<!-- Zilder Suporte: nome exibido no Finder e no Dock. -->
+	<key>CFBundleDisplayName</key>
+	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -25,11 +28,12 @@
 			<string>Editor</string>
 			<key>CFBundleURLIconFile</key>
 			<string></string>
+			<!-- Zilder Suporte: esquema de URL próprio, para não tomar os links rustdesk:// do RustDesk instalado. -->
 			<key>CFBundleURLName</key>
-			<string>com.carriez.rustdesk</string>
+			<string>br.com.queven.zildersuporte</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>rustdesk</string>
+				<string>zildersuporte</string>
 			</array>
 		</dict>
 	</array>

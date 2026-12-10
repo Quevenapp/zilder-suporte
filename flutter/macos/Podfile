@@ -36,5 +36,12 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_macos_build_settings(target)
+    # Zilder Suporte: o Xcode 27 recusa Pods com macOS mínimo abaixo de 12.0 (o Xcode 26 do CI só
+    # avisava); sobe o mínimo dos Pods para o mesmo do app.
+    target.build_configurations.each do |config|
+      if config.build_settings['MACOSX_DEPLOYMENT_TARGET'].to_f < 12.3
+        config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '12.3'
+      end
+    end
   end
 end
