@@ -19,6 +19,7 @@ Toda mudança no código está marcada com o comentário `Zilder Suporte:`
 | Nome, bundle id `br.com.queven.zildersuporte`, esquema de URL `zildersuporte://` | `flutter/macos/Runner/Configs/AppInfo.xcconfig`, `flutter/macos/Runner.xcodeproj/project.pbxproj`, `flutter/macos/Runner/Info.plist` | App próprio no macOS, sem tomar os links `rustdesk://` |
 | Ícones | `res/`, `flutter/macos/Runner/AppIcon.icns`, `flutter/assets/icon.svg` | Gerados de `zilder/icone-app.svg` com `zilder/gera-icones.sh`; o nome e o logo do RustDesk são marca deles |
 | Caminho do `.app` | `build.py` (`build_flutter_dmg`) | O `.app` passou a se chamar `Zilder Suporte.app` |
+| Ícone e nome no `.exe` do Windows | `flutter/windows/runner/resources/app_icon.ico` (cópia de `res/icon.ico`), `flutter/windows/runner/Runner.rc` (`CompanyName`, `FileDescription`, `ProductName`) | O `rustdesk.exe` mostrava o ícone e o nome do RustDesk no Explorer e na barra de tarefas |
 
 ### Opções embutidas (`src/common.rs`)
 
@@ -58,6 +59,20 @@ A saída é `Zilder Suporte.app`, assinado só ad hoc (`codesign -s -`), e um `.
 A assinatura com Developer ID e a notarização ficam para a próxima etapa.
 
 Para regerar os ícones depois de trocar `zilder/icone-app.svg`: `zilder/gera-icones.sh`.
+
+## Como compilar (Windows x64, no GitHub Actions)
+
+O workflow `.github/workflows/zilder-windows.yml` roda só à mão (`gh workflow run zilder-windows.yml`)
+ou num push de tag `v*`. Ele segue o job `build-for-windows-flutter` (x64) e a ponte de
+`zilder/workflows-originais/`, com as versões que o RustDesk usa no Windows x64: Flutter 3.24.5 com o
+engine próprio deles, ponte gerada com Flutter 3.22.3, Rust 1.75. Sem assinatura, sem segredos e sem
+publicar nada. Os artefatos do run:
+
+- `zilder-suporte-<versão>-x86_64-exe`: `.exe` portátil (autoextraível), sem assinatura;
+- `zilder-suporte-<versão>-x64-msix`: pacote MSIX sem assinatura, montado por `zilder/msix/gera-msix.ps1`
+  com o manifesto `zilder/msix/AppxManifest.xml` (identidade provisória `Quevenapp.ZilderSuporte`,
+  `CN=Quevenapp`; trocar pelos valores do Partner Center antes de enviar à Store);
+- `zilder-suporte-<versão>-x86_64-pasta`: a pasta do programa, sem empacotar.
 
 ## Submódulo `libs/hbb_common`
 

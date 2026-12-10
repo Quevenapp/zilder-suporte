@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Zilder Suporte: manifesto do pacote MSIX para a Microsoft Store.
+  Identity Name e Publisher são provisórios: a Store mostra os valores reais no Partner Center
+  (Gerenciamento de produto > Identidade do produto) e eles precisam ser copiados para cá
+  antes de enviar o pacote. A versão em Identity é preenchida por zilder/msix/gera-msix.ps1.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <Identity
+    Name="Quevenapp.ZilderSuporte"
+    Publisher="CN=Quevenapp"
+    Version="__VERSAO__"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>Zilder Suporte</DisplayName>
+    <PublisherDisplayName>Quevenapp</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>Suporte remoto do Zilder</Description>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="pt-BR" />
+  </Resources>
+
+  <Applications>
+    <Application Id="ZilderSuporte" Executable="rustdesk.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Zilder Suporte"
+        Description="Suporte remoto do Zilder"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>
