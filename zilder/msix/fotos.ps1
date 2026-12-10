@@ -17,12 +17,26 @@ public static class Janela {
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
   [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
   [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int a, out RECT r, int s);
+  [DllImport("user32.dll")] public static extern bool SystemParametersInfo(uint a, int p, IntPtr v, uint f);
+  [DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr h);
 }
 '@
 [Janela]::SetProcessDPIAware() | Out-Null
 New-Item -ItemType Directory -Force -Path $Saida | Out-Null
 $Saida = (Resolve-Path $Saida).Path
 $exe = Join-Path (Resolve-Path $Pasta).Path 'rustdesk.exe'
+
+# Programa em português do Brasil (a máquina do GitHub está em inglês): opção local "lang" = "pt".
+$config = Join-Path $env:APPDATA 'Zilder Suporte\config'
+New-Item -ItemType Directory -Force -Path $config | Out-Null
+[System.IO.File]::WriteAllText((Join-Path $config 'Zilder Suporte_local.toml'), "[options]`nlang = 'pt'`n", (New-Object System.Text.UTF8Encoding $false))
+
+# Tela maior e escala de 200%, para a captura sair nítida (tentativa: se não der, segue em 100%).
+try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop } catch { Write-Host "resolução: $($_.Exception.Message)" }
+for ($passo = 4; $passo -ge 1; $passo--) {
+  if ([Janela]::SystemParametersInfo(0x9F, $passo, [IntPtr]::Zero, 1)) { Write-Host "escala: passo $passo"; break }
+}
+Start-Sleep -Seconds 3
 
 $p = Start-Process -FilePath $exe -PassThru
 $janela = [IntPtr]::Zero
@@ -33,6 +47,7 @@ for ($i = 0; $i -lt 60 -and $janela -eq [IntPtr]::Zero; $i++) {
 }
 if ($janela -eq [IntPtr]::Zero) { throw 'a janela do Zilder Suporte não apareceu' }
 Start-Sleep -Seconds 25   # tempo para registrar no servidor e mostrar ID e senha
+Write-Host "dpi da janela: $([Janela]::GetDpiForWindow($janela))"
 [Janela]::SetForegroundWindow($janela) | Out-Null
 Start-Sleep -Seconds 2
 
