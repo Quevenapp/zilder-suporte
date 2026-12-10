@@ -1,0 +1,39 @@
+# Zilder Suporte: refaz só as fotos da Microsoft Store, usando a pasta do programa de um build
+# anterior do zilder-windows.yml (sem compilar de novo). Uso: gh workflow run zilder-fotos.yml -f run_id=<id>
+name: Zilder Suporte - fotos da Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run do zilder-windows.yml com o artefato da pasta do programa"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  fotos:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baixar a pasta do programa
+        uses: actions/download-artifact@v4
+        with:
+          name: zilder-suporte-1.5.5-x86_64-pasta
+          path: ./rustdesk
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Abrir o programa e tirar as fotos
+        shell: pwsh
+        run: ./zilder/msix/fotos.ps1 -Pasta ./rustdesk -Saida ./fotos
+
+      - name: Upload fotos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zilder-suporte-fotos
+          path: ./fotos
