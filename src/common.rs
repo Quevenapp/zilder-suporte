@@ -2515,7 +2515,51 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+// Zilder Suporte: opções fixas no código, nos mesmos mapas que read_custom_client preenche.
+// O custom.txt da RustDesk é assinado com a chave do plano pago deles e não serve aqui.
+fn load_zilder_suporte_settings() {
+    let server = config::RENDEZVOUS_SERVERS[0];
+    for (k, v) in [
+        ("conn-type", "incoming"),
+        ("disable-account", "Y"),
+    ] {
+        config::HARD_SETTINGS
+            .write()
+            .unwrap()
+            .insert(k.to_owned(), v.to_owned());
+    }
+    for (k, v) in [
+        (keys::OPTION_HIDE_NETWORK_SETTINGS, "Y"),
+        (keys::OPTION_HIDE_SERVER_SETTINGS, "Y"),
+        (keys::OPTION_HIDE_PROXY_SETTINGS, "Y"),
+        (keys::OPTION_HIDE_WEBSOCKET_SETTINGS, "Y"),
+        (keys::OPTION_REGISTER_DEVICE, "N"),
+    ] {
+        config::BUILTIN_SETTINGS
+            .write()
+            .unwrap()
+            .insert(k.to_owned(), v.to_owned());
+    }
+    for (k, v) in [
+        (keys::OPTION_CUSTOM_RENDEZVOUS_SERVER, server),
+        (keys::OPTION_RELAY_SERVER, server),
+        (keys::OPTION_KEY, config::RS_PUB_KEY),
+        (keys::OPTION_ALLOW_WEBSOCKET, "N"),
+        (keys::OPTION_ALLOW_AUTO_UPDATE, "N"),
+    ] {
+        config::OVERWRITE_SETTINGS
+            .write()
+            .unwrap()
+            .insert(k.to_owned(), v.to_owned());
+    }
+    config::OVERWRITE_LOCAL_SETTINGS
+        .write()
+        .unwrap()
+        .insert(keys::OPTION_ENABLE_CHECK_UPDATE.to_owned(), "N".to_owned());
+}
+
 pub fn load_custom_client() {
+    load_zilder_suporte_settings(); // Zilder Suporte: opções embutidas.
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());

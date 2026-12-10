@@ -2648,6 +2648,19 @@ class _AboutState extends State<_About> {
               const SizedBox(
                 height: 8.0,
               ),
+              // Zilder Suporte: crédito e link para o código-fonte (AGPL-3.0).
+              SelectionArea(
+                  child: Text('Zilder Suporte, baseado no RustDesk (AGPL-3.0)',
+                          style: TextStyle(fontWeight: FontWeight.bold))
+                      .marginSymmetric(vertical: 4.0)),
+              InkWell(
+                  onTap: () {
+                    launchUrlString('https://github.com/rustdesk/rustdesk');
+                  },
+                  child: Text(
+                    'Código-fonte: https://github.com/rustdesk/rustdesk',
+                    style: linkStyle,
+                  ).marginSymmetric(vertical: 4.0)),
               SelectionArea(
                   child: Text('${translate('Version')}: $version')
                       .marginSymmetric(vertical: 4.0)),
