@@ -12,7 +12,7 @@ Toda mudança no código está marcada com o comentário `Zilder Suporte:`
 
 | O quê | Onde | Por quê |
 |---|---|---|
-| Servidor `remoto.zilder.com.br` e chave pública do Zilder | `libs/hbb_common/src/config.rs` (`RENDEZVOUS_SERVERS`, `RS_PUB_KEY`) | Conectar no servidor RustDesk OSS do Zilder sem configurar nada |
+| Servidor `remoto.zilder.com.br` e chave pública do Zilder (a chave só na compilação, pelo segredo `ZILDER_RS_PUB_KEY`) | `libs/hbb_common/src/config.rs` (`RENDEZVOUS_SERVERS`, `RS_PUB_KEY`) | Conectar no servidor RustDesk OSS do Zilder sem configurar nada |
 | Nome do app "Zilder Suporte" | `libs/hbb_common/src/config.rs` (`APP_NAME`) | Pasta de configuração, logs, IPC e processo próprios, separados de um RustDesk instalado |
 | Opções embutidas | `src/common.rs` (`load_zilder_suporte_settings`, chamada no início de `load_custom_client`) | Só receber suporte, rede travada e escondida, sem atualização do RustDesk. O `custom.txt` do RustDesk é assinado com a chave do plano pago deles e não serve aqui |
 | Crédito e link para o código | `flutter/lib/desktop/pages/desktop_setting_page.dart` (aba Sobre) | Crédito ao RustDesk e AGPL-3.0 |
@@ -20,6 +20,10 @@ Toda mudança no código está marcada com o comentário `Zilder Suporte:`
 | Ícones | `res/`, `flutter/macos/Runner/AppIcon.icns`, `flutter/assets/icon.svg` | Gerados de `zilder/icone-app.svg` com `zilder/gera-icones.sh`; o nome e o logo do RustDesk são marca deles |
 | Caminho do `.app` | `build.py` (`build_flutter_dmg`) | O `.app` passou a se chamar `Zilder Suporte.app` |
 | Ícone e nome no `.exe` do Windows | `flutter/windows/runner/resources/app_icon.ico` (cópia de `res/icon.ico`), `flutter/windows/runner/Runner.rc` (`CompanyName`, `FileDescription`, `ProductName`) | O `rustdesk.exe` mostrava o ícone e o nome do RustDesk no Explorer e na barra de tarefas |
+
+### Chave do servidor
+
+A chave pública do servidor do Zilder **não fica no código**: `RS_PUB_KEY` lê a variável `ZILDER_RS_PUB_KEY` na compilação (`option_env!`). No GitHub Actions ela vem do segredo do repositório com o mesmo nome, e o build falha se o segredo faltar. Compilado sem ela, o programa abre mas não conecta no servidor do Zilder.
 
 ### Opções embutidas (`src/common.rs`)
 

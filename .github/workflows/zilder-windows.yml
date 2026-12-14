@@ -213,7 +213,12 @@ jobs:
           name: ${{ env.TARGET }}
 
       - name: Build Zilder Suporte
+        env:
+          # A chave pública do servidor do Zilder fica só no segredo do repositório,
+          # nunca no código (libs/hbb_common/src/config.rs lê com option_env!).
+          ZILDER_RS_PUB_KEY: ${{ secrets.ZILDER_RS_PUB_KEY }}
         run: |
+          if ([string]::IsNullOrEmpty($env:ZILDER_RS_PUB_KEY)) { Write-Error "falta o segredo ZILDER_RS_PUB_KEY"; exit 1 }
           python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --vram
           mv ./flutter/build/windows/x64/runner/Release ./rustdesk
 
